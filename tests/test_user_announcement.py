@@ -1,18 +1,17 @@
 
 from locators.locators import MainPageLocators, AuthFormLocators, CreateAdFormLocators, ModalLocators
-from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
-
+from data import BASE_URL, EMAIL, PASSWORD
 
 
 
 class TestAdCreation:
 
-    def test_create_ad_unauthorized(self, driver, base_url):
-        driver.get(base_url)
+    def test_create_ad_unauthorized(self, driver):
+        driver.get(BASE_URL)
 
-        WebDriverWait(driver, 10).until(expected_conditions.presence_of_element_located((By.TAG_NAME, "body")))
+        WebDriverWait(driver, 10).until(expected_conditions.presence_of_element_located((MainPageLocators.BODY_PRESENT)))
 
         # нажимаем кнопку разместить объявление
         WebDriverWait(driver, 10).until(expected_conditions.element_to_be_clickable(MainPageLocators.CREATE_AD_BUTTON)).click()
@@ -25,21 +24,21 @@ class TestAdCreation:
 
 
 
-    def test_create_ad_authorized(self, driver, base_url, existing_user):
-        driver.get(base_url)
+    def test_create_ad_authorized(self, driver):
+        driver.get(BASE_URL)
 
-        WebDriverWait(driver, 10).until(expected_conditions.presence_of_element_located((By.TAG_NAME, "body")))
+        WebDriverWait(driver, 10).until(expected_conditions.presence_of_element_located((MainPageLocators.BODY_PRESENT)))
 
         # нажимаем на кнопку регистрации
         WebDriverWait(driver, 5).until(
             expected_conditions.element_to_be_clickable(MainPageLocators.LOGIN_REG_BUTTON)).click()
 
         WebDriverWait(driver, 10).until(
-            expected_conditions.presence_of_element_located((By.XPATH, "//button[contains(text(), 'Войти')]")))
+            expected_conditions.presence_of_element_located((AuthFormLocators.LOGIN_BUTTON)))
 
         # заполняем данные в формe регистрации используя уже существующего пользователя
-        driver.find_element(*AuthFormLocators.EMAIL).send_keys(existing_user["email"])
-        driver.find_element(*AuthFormLocators.PASSWORD).send_keys(existing_user["password"])
+        driver.find_element(*AuthFormLocators.EMAIL).send_keys(EMAIL)
+        driver.find_element(*AuthFormLocators.PASSWORD).send_keys(PASSWORD)
 
         # нажимаем на кнопку войти
         driver.find_element(*AuthFormLocators.LOGIN_BUTTON).click()

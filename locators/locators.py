@@ -9,6 +9,7 @@ class MainPageLocators:
     LOGOUT_BUTTON = (By.XPATH, "//button[contains(text(), 'Выйти')]")
     MY_ADS_BLOCK = (By.CSS_SELECTOR, ".my-ads")
     AD_TITLE = (By.XPATH, "//div[@class='card' and .//h2[text()='Тестовое объявление']]//h2")
+    BODY_PRESENT = (By.TAG_NAME, "body")
 
 # локаторы для формы авторизации
 class AuthFormLocators:
